@@ -1,0 +1,4 @@
+interface:
+  display_name: "Generate Region Layout"
+  short_description: "Generate layouts from facility grids or rectangles"
+  default_prompt: "Use $generate-region-layout to turn a facility grid selection or rectangular boundary into a validated layout plan."

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1.0",
+  "coordinateSystem": "LOCAL_CARTESIAN",
+  "unit": "ft",
+  "boundary": {
+    "type": "Polygon",
+    "coordinates": [[[0, 0], [120, 0], [120, 80], [0, 80], [0, 0]]]
+  },
+  "exclusions": [],
+  "item": { "width": 8, "depth": 20, "type": "ground" },
+  "layout": {
+    "orientation": "auto",
+    "rowPattern": "single",
+    "startWith": "aisle",
+    "rowDirection": "forward",
+    "columnDirection": "forward",
+    "serpentine": false
+  },
+  "spacing": {
+    "aisleWidth": 15,
+    "backSpacing": 0,
+    "itemGap": 0,
+    "edge": { "top": 0, "right": 0, "bottom": 0, "left": 0 }
+  },
+  "numbering": {
+    "mode": "row",
+    "prefix": "",
+    "startRow": 1,
+    "startColumn": 1,
+    "digits": 3,
+    "columnStep": 1
+  },
+  "constraints": {
+    "containment": "full",
+    "exclusionPolicy": "no_intersection",
+    "minimumClearance": 0,
+    "maxItems": 10000,
+    "overflowPolicy": "reject",
+    "tolerance": 0.001
+  },
+  "objective": {
+    "primary": "maximize_count",
+    "tieBreakers": ["axis_0"]
+  }
+}

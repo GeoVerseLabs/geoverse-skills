@@ -1,0 +1,39 @@
+{
+  "facilitySelector": "LT_F11",
+  "grid": {
+    "unit": "ft",
+    "cellWidth": 3,
+    "cellHeight": 3,
+    "coveragePadding": 1.5
+  },
+  "selection": {
+    "topLeft": [1, 1],
+    "bottomRight": [100, 100]
+  },
+  "exclusionSelections": [],
+  "toolConfig": {
+    "rackOrientation": "horizontal",
+    "drawStart": "aisle",
+    "aisleWidth": 15,
+    "bayConfig": "B2B",
+    "bayBackSpace": 0,
+    "bayDeepNum": 1,
+    "placementPreset": "rack_2pallet",
+    "locType": "rack"
+  },
+  "numbering": {
+    "sequence": "order",
+    "rowSequence": "order",
+    "version": "version_row",
+    "prefix": "RACK-",
+    "startNum": 1,
+    "startRow": 1,
+    "digits": 3
+  },
+  "constraints": {
+    "enforceFacility": true,
+    "exclusionPolicy": "allow_touch",
+    "maxItems": 10000,
+    "overflowPolicy": "reject"
+  }
+}
