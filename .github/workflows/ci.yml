@@ -10,6 +10,32 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: node scripts/check-skill-package.mjs
-      - run: find scripts -name '*.mjs' -print0 | xargs -0 -n1 node --check
-      - run: node scripts/validate-layout-request.mjs references/sample-request.json
+
+      - name: Discover and validate all skills
+        run: |
+          exit_code=0
+          for skill_dir in skills/*/; do
+            if [ ! -d "$skill_dir" ]; then
+              continue
+            fi
+            skill_name=$(basename "$skill_dir")
+            echo "::group::Validating $skill_name"
+
+            # Structure check
+            if ! node shared/check-skill-package.mjs "$skill_name"; then
+              exit_code=1
+            fi
+
+            # Syntax check all scripts
+            if [ -d "$skill_dir/scripts" ]; then
+              find "$skill_dir/scripts" -name '*.mjs' -print0 | xargs -0 -n1 node --check || exit_code=1
+            fi
+
+            # Validate sample request if present
+            if [ -f "$skill_dir/references/sample-request.json" ] && [ -f "$skill_dir/scripts/validate-layout-request.mjs" ]; then
+              node "$skill_dir/scripts/validate-layout-request.mjs" "$skill_dir/references/sample-request.json" || exit_code=1
+            fi
+
+            echo "::endgroup::"
+          done
+          exit $exit_code
