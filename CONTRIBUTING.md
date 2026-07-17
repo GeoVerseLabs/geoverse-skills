@@ -1,32 +1,34 @@
 # Contributing
 
-## 添加新 Skill
+[中文版](CONTRIBUTING.zh-CN.md)
 
-### 1. 从模板创建
+## Adding a New Skill
+
+### 1. Create from Template
 
 ```bash
 cp -r templates/ skills/<your-skill-name>/
 ```
 
-### 2. 填写必需文件
+### 2. Fill in Required Files
 
 #### SKILL.md
 
 ```yaml
 ---
 name: your-skill-name
-description: 一句话描述这个 skill 的用途和触发条件。
+description: One-sentence description of the skill's purpose and trigger conditions.
 ---
 ```
 
-正文包含：Requirements、Workflow、Defaults、Execution Choice、Output Discipline。
+Body should contain: Requirements, Workflow, Defaults, Execution Choice, Output Discipline.
 
 #### agents/openai.yaml
 
 ```yaml
 interface:
   display_name: "Your Skill Name"
-  short_description: "简短描述"
+  short_description: "Brief description"
   default_prompt: "Use $your-skill-name to ..."
 ```
 
@@ -38,47 +40,47 @@ interface:
   "evals": [
     {
       "id": 1,
-      "prompt": "用户提示",
-      "expected_output": "预期输出描述",
+      "prompt": "A representative user prompt",
+      "expected_output": "Expected behavior description",
       "files": []
     }
   ]
 }
 ```
 
-### 3. 添加领域文档
+### 3. Add Domain Documents
 
-将契约、能力矩阵、质量门禁、示例数据放入 `references/`。
+Place contracts, capability matrices, quality gates, and sample data in `references/`.
 
-### 4. 添加可执行脚本
+### 4. Add Executable Scripts
 
-将验证器、生成器等脚本放入 `scripts/`。所有脚本使用 `.mjs` 后缀，Node.js 20+ 兼容。
+Place validators, generators, and other scripts in `scripts/`. All scripts use `.mjs` extension and must be compatible with Node.js 20+.
 
-### 5. 验证
+### 5. Validate
 
 ```bash
 node shared/check-skill-package.mjs your-skill-name
 ```
 
-### 6. 提交 PR
+### 6. Submit a PR
 
-- 分支命名: `skill/<skill-name>` 或 `feat/<skill-name>`
-- PR 标题: `feat(skills): add <skill-name>`
-- 确保 CI 通过
+- Branch naming: `skill/<skill-name>` or `feat/<skill-name>`
+- PR title: `feat(skills): add <skill-name>`
+- Ensure CI passes
 
-## 命名规范
+## Naming Convention
 
-- Skill 名称: 小写、连字符分隔 (e.g., `generate-region-layout`)
-- 名称一致性: 目录名 = SKILL.md `name` = evals.json `skill_name`
-- 目录结构: 严格遵循 canonical layout
+- Skill name: lowercase, hyphen-separated (e.g., `generate-region-layout`)
+- Consistency: directory name = SKILL.md `name` = evals.json `skill_name`
+- Structure: strictly follow the canonical layout
 
-## 修改现有 Skill
+## Modifying an Existing Skill
 
-1. 修改代码
-2. 更新 `evals/evals.json` 如果行为变化
-3. 运行 `node shared/check-skill-package.mjs <skill-name>` 验证结构
-4. 如果有 scripts，确保 `node --check` 通过
+1. Make your changes
+2. Update `evals/evals.json` if behavior changes
+3. Run `node shared/check-skill-package.mjs <skill-name>` to validate structure
+4. If scripts are modified, ensure `node --check` passes
 
-## 共享工具 (shared/)
+## Shared Tooling (shared/)
 
-如果你的改动对所有 skill 通用（如校验逻辑增强），请修改 `shared/` 目录下的文件，并确保对所有现有 skill 的 CI 无破坏。
+If your change applies to all skills (e.g., enhanced validation logic), modify files under `shared/` and ensure no CI breakage for any existing skill.

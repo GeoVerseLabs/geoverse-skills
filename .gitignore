@@ -1,5 +1,24 @@
+# Dependencies / 依赖
 node_modules/
+
+# Build output / 构建输出
 output/
+dist/
+
+# Temporary files / 临时文件
 .tmp/
 *.log
+
+# OS files / 系统文件
 .DS_Store
+Thumbs.db
+
+# IDE / 编辑器
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment / 环境变量
+.env
+.env.local

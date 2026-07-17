@@ -1,0 +1,15 @@
+# Code Owners / 代码所有者
+# Each line is a file pattern followed by one or more owners.
+# 每行是一个文件匹配模式，后跟一个或多个所有者。
+
+# Default owner for everything / 所有文件的默认所有者
+* @geoverse/maintainers
+
+# Shared tooling / 共享工具
+/shared/ @geoverse/maintainers
+
+# CI/CD
+/.github/ @geoverse/maintainers
+
+# Individual skills can have their own owners / 各 skill 可以有自己的所有者
+# /skills/generate-region-layout/ @geoverse/layout-team

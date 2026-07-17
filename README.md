@@ -1,12 +1,14 @@
 # GeoVerse Skills
 
+[中文版](README.zh-CN.md)
+
 Multi-skill repository for GeoVerse AI agent capabilities.
 
 ## Skills
 
 | Name | Description | Status |
 |------|-------------|--------|
-| [generate-region-layout](skills/generate-region-layout/) | 设施网格/矩形 → 确定性布局规划 | ✅ Production |
+| [generate-region-layout](skills/generate-region-layout/) | Facility grid / rectangle → deterministic layout planning | ✅ Production |
 
 ## Quick Start
 
@@ -74,3 +76,7 @@ The unified CI workflow automatically discovers all skills under `skills/` and r
 1. Structure validation via `shared/check-skill-package.mjs`
 2. Syntax check on all `.mjs` scripts
 3. Domain-specific validation if sample data and validators are present
+
+## License
+
+This project is licensed under the [Business Source License 1.1](LICENSE). See the LICENSE file for details.
