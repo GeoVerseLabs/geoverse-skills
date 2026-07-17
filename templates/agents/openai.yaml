@@ -1,0 +1,4 @@
+interface:
+  display_name: "<Skill Display Name>"
+  short_description: "<Short description for agent UI>"
+  default_prompt: "Use $<skill-name> to <describe the primary action>."
