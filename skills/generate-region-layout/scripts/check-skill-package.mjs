@@ -21,7 +21,14 @@ else {
 }
 if (!agent.includes('default_prompt: "Use $generate-region-layout')) errors.push("agents/openai.yaml default_prompt must invoke $generate-region-layout");
 if (!fs.existsSync(path.join(root, "references", "layout-contract.md"))) errors.push("layout contract reference is missing");
+if (!fs.existsSync(path.join(root, "references", "runtime-compatibility.json"))) errors.push("runtime compatibility reference is missing");
+else {
+  const compatibility = JSON.parse(fs.readFileSync(path.join(root, "references", "runtime-compatibility.json"), "utf8"));
+  if (!/^\d+\.\d+\.\d+$/.test(String(compatibility.skill?.version || ""))) errors.push("skill runtime version is missing or invalid");
+}
 if (!fs.existsSync(path.join(root, "scripts", "resolve-layout-engine.mjs"))) errors.push("engine resolver is missing");
+if (!fs.existsSync(path.join(root, "scripts", "check-runtime.mjs"))) errors.push("runtime checker is missing");
+if (!fs.existsSync(path.join(root, "scripts", "check-agent-installation.mjs"))) errors.push("Agent installation checker is missing");
 
 if (errors.length) {
   process.stderr.write(`${JSON.stringify({ valid: false, errors }, null, 2)}\n`);

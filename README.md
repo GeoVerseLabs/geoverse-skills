@@ -20,6 +20,16 @@ node shared/check-skill-package.mjs generate-region-layout
 for dir in skills/*/; do node shared/check-skill-package.mjs "$(basename "$dir")"; done
 ```
 
+## Agent installation
+
+Install only `skills/generate-region-layout` into `$CODEX_HOME/skills/generate-region-layout`; do not leave a second backup folder with the same Skill name under `$CODEX_HOME/skills`. Configure the independently published MCP server with a pinned version:
+
+```bash
+codex mcp add geoverse-layout -- npx -y @geoverse/layout-mcp-app@0.5.0
+```
+
+From the installed Skill directory, run `node scripts/check-agent-installation.mjs` to reject missing, duplicate, or stale copies. Then run `node scripts/check-runtime.mjs` and confirm Engine `0.7.x`, MCP App `0.5.x`, and `ui://geoverse/region-plan-map-v2.html`. Start a new Agent session after installation or MCP changes.
+
 ## Create a New Skill
 
 ```bash
@@ -76,6 +86,7 @@ The unified CI workflow automatically discovers all skills under `skills/` and r
 1. Structure validation via `shared/check-skill-package.mjs`
 2. Syntax check on all `.mjs` scripts
 3. Domain-specific validation if sample data and validators are present
+4. Runtime-resolution tests and a clean npm-install smoke test for versioned GeoVerse packages
 
 ## License
 

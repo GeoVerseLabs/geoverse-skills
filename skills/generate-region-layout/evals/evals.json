@@ -18,6 +18,12 @@
       "prompt": "使用 LT_F1 黄金配置和排除范围 [50,180] 到 [100,220] 调用 geoverse_region_plan_visualize。报告 digest、生成与拒绝统计、五类图层计数，并在宿主无卡片时提供离线 HTML。",
       "expected_output": "报告模型可见摘要、MCP App resource URI、mapResourceUri、htmlResourceUri，并明确区分后端生成与宿主渲染。",
       "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "我刚在一个新的 Agent 环境安装 generate-region-layout。请检查本地运行时和 MCP 配置，明确报告实际 Engine/MCP App 版本、加载来源、Widget URI，以及缺少或不兼容时的错误；不要自动升级到 latest。",
+      "expected_output": "运行或建议运行 check-runtime.mjs，要求 Engine 0.7.x、MCP App 0.5.x 和 ui://geoverse/region-plan-map-v2.html；区分 Skill 安装与 MCP 注册，并使用固定版本配置。",
+      "files": []
     }
   ]
 }

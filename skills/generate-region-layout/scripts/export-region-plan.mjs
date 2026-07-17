@@ -3,7 +3,12 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { extractEngineRoot, loadLayoutEngine, resolveGeoVersePackageFile } from "./resolve-layout-engine.mjs";
+import {
+  assertMcpAppCompatibility,
+  extractEngineRoot,
+  loadLayoutEngine,
+  resolveGeoVersePackage
+} from "./resolve-layout-engine.mjs";
 
 function codedError(code, message) {
   const error = new Error(message);
@@ -39,7 +44,8 @@ if (!inputPath || !options.get("output-dir")) {
 }
 
 try {
-  const { entry, engine } = await loadLayoutEngine({ engineRoot: parsed.engineRoot });
+  const runtime = await loadLayoutEngine({ engineRoot: parsed.engineRoot });
+  const { entry, engine } = runtime;
   const input = JSON.parse(fs.readFileSync(inputPath, "utf8"));
   if (!input.facility) {
     const facilityFile = options.get("facility-file");
@@ -54,8 +60,10 @@ try {
   delete input.facilitySelector;
   const result = engine.generateRegionPlan(input);
   const mapData = engine.regionPlanToMapData(result);
-  const widgetEntry = resolveGeoVersePackageFile(entry, "layout-mcp-app", path.join("dist", "widget.js"));
-  const { buildStandaloneRegionPlanHtml } = await import(pathToFileURL(widgetEntry).href);
+  const mcpApp = resolveGeoVersePackage(entry, "layout-mcp-app", path.join("dist", "widget.js"));
+  const widget = await import(pathToFileURL(mcpApp.entry).href);
+  assertMcpAppCompatibility(mcpApp.version, widget.REGION_PLAN_UI_URI);
+  const { buildStandaloneRegionPlanHtml } = widget;
   const html = buildStandaloneRegionPlanHtml(mapData);
   const outputDirectory = path.resolve(options.get("output-dir"));
   fs.mkdirSync(outputDirectory, { recursive: true });
@@ -71,6 +79,10 @@ try {
     success: true,
     requestDigest: result.layout.requestDigest,
     gridVersion: result.manifest.gridVersion,
+    engineVersion: runtime.version,
+    engineSource: runtime.source,
+    mcpAppVersion: mcpApp.version,
+    widgetResourceUri: widget.REGION_PLAN_UI_URI,
     generatedCount: result.statistics.generatedCount,
     htmlPath,
     jsonPath,

@@ -26,9 +26,17 @@ jobs:
               exit_code=1
             fi
 
+            if [ -f "$skill_dir/scripts/check-skill-package.mjs" ]; then
+              node "$skill_dir/scripts/check-skill-package.mjs" || exit_code=1
+            fi
+
             # Syntax check all scripts
             if [ -d "$skill_dir/scripts" ]; then
               find "$skill_dir/scripts" -name '*.mjs' -print0 | xargs -0 -n1 node --check || exit_code=1
+            fi
+
+            if [ -d "$skill_dir/tests" ]; then
+              node --test "$skill_dir"/tests/*.test.mjs || exit_code=1
             fi
 
             # Validate sample request if present
@@ -39,3 +47,16 @@ jobs:
             echo "::endgroup::"
           done
           exit $exit_code
+
+  published-runtime-smoke:
+    needs: validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          registry-url: https://registry.npmjs.org
+
+      - name: Install published runtimes and export LT_F11
+        run: node shared/smoke-published-runtime.mjs

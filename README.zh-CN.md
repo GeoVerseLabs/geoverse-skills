@@ -20,6 +20,16 @@ node shared/check-skill-package.mjs generate-region-layout
 for dir in skills/*/; do node shared/check-skill-package.mjs "$(basename "$dir")"; done
 ```
 
+## Agent 安装
+
+只将 `skills/generate-region-layout` 安装到 `$CODEX_HOME/skills/generate-region-layout`，不要在 `$CODEX_HOME/skills` 中保留第二个同名备份 Skill。MCP Server 独立配置并固定版本：
+
+```bash
+codex mcp add geoverse-layout -- npx -y @geoverse/layout-mcp-app@0.5.0
+```
+
+在已安装 Skill 目录执行 `node scripts/check-agent-installation.mjs`，拒绝缺失、重复或过期副本；再执行 `node scripts/check-runtime.mjs`，确认 Engine `0.7.x`、MCP App `0.5.x` 和 `ui://geoverse/region-plan-map-v2.html`。安装 Skill 或修改 MCP 后开启新的 Agent 会话。
+
 ## 创建新 Skill
 
 ```bash
@@ -77,6 +87,7 @@ geoverse-skills/
 1. 通过 `shared/check-skill-package.mjs` 进行结构校验
 2. 对所有 `.mjs` 脚本进行语法检查
 3. 如果存在示例数据和验证器，执行领域特定校验
+4. 执行运行时解析测试和基于已发布 GeoVerse npm 包的干净安装冒烟测试
 
 ## 许可证
 
