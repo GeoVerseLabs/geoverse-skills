@@ -1,0 +1,19 @@
+{
+  "title": "SKILL.md Frontmatter",
+  "description": "Schema for the YAML frontmatter in SKILL.md files",
+  "type": "object",
+  "required": ["name", "description"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$",
+      "description": "Skill identifier, must match the directory name under skills/"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 20,
+      "description": "One-sentence description of the skill's purpose and trigger conditions"
+    }
+  },
+  "additionalProperties": false
+}
