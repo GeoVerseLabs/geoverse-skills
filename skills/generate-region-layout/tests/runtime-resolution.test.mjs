@@ -136,7 +136,7 @@ test("MCP App resolves as a sibling of the selected engine", () => {
     fs.mkdirSync(path.join(appRoot, "dist"), { recursive: true });
     fs.writeFileSync(path.join(appRoot, "package.json"), JSON.stringify({
       name: "@geoverse/layout-mcp-app",
-      version: "0.5.0"
+      version: "0.6.0"
     }));
     fs.writeFileSync(path.join(appRoot, "dist", "widget.js"), "export const REGION_PLAN_UI_URI = 'ui://geoverse/region-plan-map-v2.html';\n");
     const resolved = resolveGeoVersePackage(
@@ -144,7 +144,7 @@ test("MCP App resolves as a sibling of the selected engine", () => {
       "layout-mcp-app",
       path.join("dist", "widget.js")
     );
-    assert.equal(resolved.version, "0.5.0");
+    assert.equal(resolved.version, "0.6.0");
     assert.equal(resolved.source, "workspace");
   });
 });

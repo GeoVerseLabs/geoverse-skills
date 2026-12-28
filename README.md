@@ -25,10 +25,10 @@ for dir in skills/*/; do node shared/check-skill-package.mjs "$(basename "$dir")
 Install only `skills/generate-region-layout` into `$CODEX_HOME/skills/generate-region-layout`; do not leave a second backup folder with the same Skill name under `$CODEX_HOME/skills`. Configure the independently published MCP server with a pinned version:
 
 ```bash
-codex mcp add geoverse-layout -- npx -y @geoverse/layout-mcp-app@0.5.0
+codex mcp add geoverse-layout -- npx -y @geoverse/layout-mcp-app@0.6.0
 ```
 
-From the installed Skill directory, run `node scripts/check-agent-installation.mjs` to reject missing, duplicate, or stale copies. Then run `node scripts/check-runtime.mjs` and confirm Engine `0.7.x`, MCP App `0.5.x`, and `ui://geoverse/region-plan-map-v2.html`. Start a new Agent session after installation or MCP changes.
+From the installed Skill directory, run `node scripts/check-agent-installation.mjs` to reject missing, duplicate, or stale copies. Then run `node scripts/check-runtime.mjs` and confirm Engine `0.7.x`, MCP App `0.6.x`, and `ui://geoverse/region-plan-map-v2.html`. Start a new Agent session after installation or MCP changes.
 
 ## Create a New Skill
 

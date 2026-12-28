@@ -24,6 +24,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 - Moved `generate-region-layout` skill into `skills/generate-region-layout/`
 - Updated CI to dynamically discover and validate all skills
+- `generate-region-layout` 0.3.0 now requires `@geoverse/layout-mcp-app` 0.6.x; install commands, runtime checks, and the smoke test are pinned to 0.6.0
+- Examples, evals, and expected values use the invented `DEMO_F1` and `DEMO_F3` sample facilities shipped with 0.6.0
 
 ## [0.6.0] - 2024-xx-xx
 

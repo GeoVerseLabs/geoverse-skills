@@ -34,20 +34,20 @@ node scripts/generate-layout.mjs --engine-root <workspace> references/sample-req
 生成 Facility Grid：
 
 ```powershell
-node scripts/generate-facility-grid.mjs <facility.json> --facility LT_F1 --engine-root <workspace>
+node scripts/generate-facility-grid.mjs <facility.json> --facility DEMO_F1 --engine-root <workspace>
 ```
 
 预览并生成 Region Plan：
 
 ```powershell
-node scripts/generate-region-plan.mjs references/sample-region-plan.json --facility-file <facility.json> --facility LT_F1 --engine-root <workspace> --preview --summary
-node scripts/generate-region-plan.mjs references/sample-region-plan.json --facility-file <facility.json> --facility LT_F1 --engine-root <workspace> --summary
+node scripts/generate-region-plan.mjs references/sample-region-plan.json --facility-file <facility.json> --facility DEMO_F1 --engine-root <workspace> --preview --summary
+node scripts/generate-region-plan.mjs references/sample-region-plan.json --facility-file <facility.json> --facility DEMO_F1 --engine-root <workspace> --summary
 ```
 
 导出无宿主 HTML：
 
 ```powershell
-node scripts/export-region-plan.mjs references/sample-region-plan.json --facility-file <facility.json> --facility LT_F1 --engine-root <workspace> --output-dir <artifact-dir>
+node scripts/export-region-plan.mjs references/sample-region-plan.json --facility-file <facility.json> --facility DEMO_F1 --engine-root <workspace> --output-dir <artifact-dir>
 ```
 
 引擎解析顺序：`--engine-root`、`GEOVERSE_LAYOUT_ROOT`、当前项目已安装的 `@geoverse/layout-engine`、最近的 GeoVerse workspace。解析失败返回 `GEOVERSE_LAYOUT_ENGINE_NOT_FOUND`。
@@ -59,7 +59,7 @@ node scripts/export-region-plan.mjs references/sample-region-plan.json --facilit
 开发和桌面 Agent 使用固定版本的 stdio MCP：
 
 ```powershell
-codex mcp add geoverse-layout -- npx -y @geoverse/layout-mcp-app@0.5.0
+codex mcp add geoverse-layout -- npx -y @geoverse/layout-mcp-app@0.6.0
 ```
 
 不要在可复现环境中使用未固定版本的 `@latest`。Skill 与 MCP 是两个独立安装面：安装 Skill 不会自动注册 MCP Server；更新后需要刷新或重启 Host，并在新会话中确认存在 `geoverse_region_plan_visualize` 等 `geoverse_*` 工具。
@@ -73,7 +73,7 @@ node scripts/check-agent-installation.mjs --skills-root "${env:CODEX_HOME}\skill
 ## HTTP MCP
 
 ```powershell
-npx --yes --package @geoverse/layout-mcp-app@0.5.0 geoverse-layout-mcp-http
+npx --yes --package @geoverse/layout-mcp-app@0.6.0 geoverse-layout-mcp-http
 ```
 
 默认监听 `127.0.0.1:8788`，路径为 `/mcp` 和 `/health`。非回环绑定必须同时设置 `GEOVERSE_MCP_ALLOWED_HOSTS`。

@@ -24,6 +24,8 @@
 
 - 将 `generate-region-layout` skill 移入 `skills/generate-region-layout/`
 - 更新 CI 为动态发现并验证所有 skill
+- `generate-region-layout` 0.3.0 改为要求 `@geoverse/layout-mcp-app` 0.6.x；安装命令、运行时检查和冒烟测试固定到 0.6.0
+- 示例、评测题和期望值改用 0.6.0 自带的虚构样例设施 `DEMO_F1` 和 `DEMO_F3`
 
 ## [0.6.0] - 2024-xx-xx
 

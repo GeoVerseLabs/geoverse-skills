@@ -1,5 +1,5 @@
 {
-  "facilitySelector": "LT_F1",
+  "facilitySelector": "DEMO_F1",
   "grid": {
     "unit": "ft",
     "cellWidth": 3,

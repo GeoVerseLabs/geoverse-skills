@@ -51,11 +51,11 @@ try {
   const outputDirectory = path.join(runtimeRoot, "output");
   const exported = JSON.parse(run(process.execPath, [
     path.join(skillRoot, "scripts", "export-region-plan.mjs"),
-    path.join(skillRoot, "references", "alessandro-rack-region-plan.json"),
+    path.join(skillRoot, "references", "demo-f3-rack-region-plan.json"),
     "--facility-file",
     path.join(runtimeRoot, "node_modules", "@geoverse", "layout-mcp-app", "assets", "sample-facilities.json"),
     "--facility",
-    "LT_F11",
+    "DEMO_F3",
     "--output-dir",
     outputDirectory,
     "--overwrite"
@@ -65,14 +65,14 @@ try {
   assert.equal(exported.engineSource, "installed");
   assert.equal(exported.mcpAppVersion, compatibility.mcpApp.tested);
   assert.equal(exported.widgetResourceUri, compatibility.mcpApp.uiResourceUri);
-  assert.equal(exported.generatedCount, 132);
+  assert.equal(exported.generatedCount, 120);
 
   const mapData = JSON.parse(fs.readFileSync(exported.jsonPath, "utf8"));
-  assert.equal(mapData.metadata.generatedCount, 132);
-  assert.equal(mapData.metadata.rejectedByFacility, 12);
+  assert.equal(mapData.metadata.generatedCount, 120);
+  assert.equal(mapData.metadata.rejectedByFacility, 24);
   assert.equal(mapData.metadata.planningWidth, 102);
   assert.equal(mapData.metadata.planningHeight, 150);
-  assert.equal(mapData.layers.placements.features.length, 132);
+  assert.equal(mapData.layers.placements.features.length, 120);
 
   const html = fs.readFileSync(exported.htmlPath, "utf8");
   assert.match(html, /GeoVerse Region Plan/);

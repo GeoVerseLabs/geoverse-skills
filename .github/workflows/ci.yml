@@ -58,5 +58,5 @@ jobs:
           node-version: 20
           registry-url: https://registry.npmjs.org
 
-      - name: Install published runtimes and export LT_F11
+      - name: Install published runtimes and export DEMO_F3
         run: node shared/smoke-published-runtime.mjs
