@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "skill": {
-    "version": "0.2.0"
+    "version": "0.3.0"
   },
   "node": {
     "supported": ">=20.0.0",
@@ -14,8 +14,8 @@
   },
   "mcpApp": {
     "package": "@geoverse/layout-mcp-app",
-    "supported": ">=0.5.0 <0.6.0",
-    "tested": "0.5.0",
+    "supported": ">=0.6.0 <0.7.0",
+    "tested": "0.6.0",
     "uiResourceUri": "ui://geoverse/region-plan-map-v2.html"
   }
 }

@@ -15,14 +15,14 @@ Use this workflow when the user supplies a facility record, `facility.json`, gri
 Run a manifest preview:
 
 ```powershell
-node scripts/generate-facility-grid.mjs <wise-root>/data/facility.json --facility LT_F1
+node scripts/generate-facility-grid.mjs <wise-root>/data/facility.json --facility DEMO_F1
 ```
 
 Generate a selection and a bounded cell sample:
 
 ```powershell
-node scripts/generate-facility-grid.mjs <wise-root>/data/facility.json --facility LT_F1 --range 143,163,182,222
-node scripts/generate-facility-grid.mjs <wise-root>/data/facility.json --facility LT_F1 --range 143,145,182,185 --cells
+node scripts/generate-facility-grid.mjs <wise-root>/data/facility.json --facility DEMO_F1 --range 143,163,182,222
+node scripts/generate-facility-grid.mjs <wise-root>/data/facility.json --facility DEMO_F1 --range 143,145,182,185 --cells
 ```
 
 ## Invariants

@@ -65,8 +65,8 @@ Evals 用于验证 AI agent 是否正确理解和执行 skill。每个 eval 模�
 ```json
 {
   "id": 1,
-  "prompt": "使用示例 Facility LT_F1 创建 3ft 网格，报告 manifest 和总单元数",
-  "expected_output": "返回 manifest 行列、124028 cells、coverageValid、gridVersion",
+  "prompt": "使用示例 Facility DEMO_F1 创建 3ft 网格，报告 manifest 和总单元数",
+  "expected_output": "返回 manifest 行列、121806 cells、coverageValid、gridVersion",
   "files": []
 }
 ```
